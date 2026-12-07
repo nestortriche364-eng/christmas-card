@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#050814" />
+    <meta
+      name="description"
+      content="为你点亮一棵会呼吸的 3D 粒子圣诞树 · Merry Christmas"
+    />
+    <title>Merry Christmas · 3D 粒子圣诞树贺卡</title>
+    <script type="module" crossorigin src="./assets/index-Dno8gBfO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DfIM47Pg.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D WebGL Canvas Mount -->
+      <canvas id="scene-canvas" aria-label="3D 粒子圣诞树"></canvas>
+
+      <!-- Top Floating Action Bar (visible after lighting) -->
+      <header id="top-bar" class="top-bar is-hidden">
+        <div class="brand-pill" id="theme-badge">
+          <span class="brand-dot"></span>
+          <span class="brand-text">Merry Christmas</span>
+        </div>
+        <div class="top-actions">
+          <button
+            id="btn-audio"
+            class="icon-btn"
+            type="button"
+            aria-label="切换背景音乐"
+            title="开启/静音音乐"
+          >
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button
+            id="btn-toggle-card"
+            class="pill-btn"
+            type="button"
+            aria-expanded="true"
+          >
+            <span class="btn-label">收起贺卡</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ceremonial Intro Overlay -->
+      <section id="intro-overlay" class="intro-overlay" aria-live="polite">
+        <div class="intro-card">
+          <p class="intro-eyebrow">A WINTER STARLIGHT GIFT</p>
+          <h1 class="display-script intro-title">Merry Christmas</h1>
+          <p class="intro-recipient">
+            致 <span id="intro-to-name" class="highlight-name">亲爱的朋友</span>
+          </p>
+          <p class="intro-sub">星辰已为你备好，轻轻一点，点亮这棵专属圣诞树</p>
+          <button id="btn-ignite" class="ignite-btn" type="button">
+            <span class="ignite-glow"></span>
+            <span class="ignite-star">✦</span>
+            <span>点亮圣诞树</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Collapsible Glassmorphic Greeting Card -->
+      <aside id="greeting-panel" class="greeting-panel is-hidden" aria-live="polite">
+        <div class="greeting-glass">
+          <div class="greeting-header">
+            <span class="greeting-script">Merry Christmas</span>
+            <button id="btn-minimize-card" class="close-mini" type="button" aria-label="收起祝福卡" title="收起祝福卡">
+              ✕
+            </button>
+          </div>
+          <div class="greeting-to">
+            To <span id="card-to-name" class="highlight-name">亲爱的朋友</span>：
+          </div>
+          <p id="card-message" class="greeting-body"></p>
+          <div class="greeting-footer">
+            <span class="interaction-tip">拖拽旋转 · 点击树身绽放星光</span>
+            <span class="greeting-from">From <strong id="card-from-name">你的朋友</strong></span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Subtle Bottom-Right Customizer Trigger -->
+      <footer id="bottom-bar" class="bottom-bar is-hidden">
+        <button id="btn-sparkle" class="subtle-btn" type="button" title="许愿绽放星光">
+          <span>✨ 绽放星光</span>
+        </button>
+        <button id="btn-open-customizer" class="subtle-btn subtle-btn--accent" type="button">
+          <span>🎁 定制 / 送给朋友</span>
+        </button>
+      </footer>
+
+      <!-- Customizer Modal -->
+      <div id="customizer-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="customizer-title">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div>
+              <h2 id="customizer-title">制作专属圣诞贺卡</h2>
+              <p class="modal-subtitle">修改内容可实时预览 3D 效果，生成专属链接发给朋友</p>
+            </div>
+            <button id="btn-close-customizer" class="close-mini" type="button" aria-label="关闭">✕</button>
+          </div>
+
+          <form id="customizer-form" class="modal-form">
+            <div class="form-row-2">
+              <label class="field">
+                <span>朋友称呼（To）</span>
+                <input id="input-to" type="text" maxlength="24" placeholder="例如：小满 / 阿泽" required />
+              </label>
+              <label class="field">
+                <span>你的落款（From）</span>
+                <input id="input-from" type="text" maxlength="24" placeholder="例如：你的好朋友" required />
+              </label>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>配色主题</span>
+              </div>
+              <div id="theme-picker" class="theme-picker"></div>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <span>祝福正文</span>
+                <span class="template-label">快捷模板：</span>
+              </div>
+              <div id="template-chips" class="template-chips"></div>
+              <textarea
+                id="input-msg"
+                rows="4"
+                maxlength="220"
+                placeholder="写下你想对 TA 说的圣诞与新年祝福..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="modal-actions">
+              <button id="btn-preview-apply" class="btn-secondary" type="button">实时预览</button>
+              <button id="btn-copy-link" class="btn-primary" type="submit">复制专属链接</button>
+            </div>
+
+            <div id="share-result" class="share-result is-hidden">
+              <input id="share-url-output" type="text" readonly aria-label="专属分享链接" />
+              <span id="copy-toast" class="copy-toast">已复制！快去发给朋友吧</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
